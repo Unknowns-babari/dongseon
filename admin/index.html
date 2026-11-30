@@ -188,7 +188,7 @@ function fetchAll(){
       e => { ST.err[n] = e.code || e.message; draw(); });
   });
 }
-/* 오프라인 설문(admin/offline-survey.js)을 응답 한 건씩으로 풀어서 앱 설문과 함께 보여 줌 */
+/* 직접 물어본 설문(admin/offline-survey.js)을 응답 한 건씩으로 풀어서 앱 설문과 함께 보여 줌 */
 function offlineSurvey(){ const o = window.OFFLINE_SURVEY; if (!o || !o.rows) return []; const at = new Date(o.at + 'T12:00:00+09:00').getTime(), out = [];
   o.rows.forEach(r => { for (let i = 0; i < (r.yes || 0); i++) out.push({ _id:`off-${r.age}-y${i}`, use:'yes', age:r.age, from:'offline', at });
     for (let i = 0; i < (r.no || 0); i++) out.push({ _id:`off-${r.age}-n${i}`, use:'no', age:r.age, from:'offline', at }); });
@@ -293,7 +293,7 @@ const VAL = (k, x) => { const v = x[k];
   if (k === 'tags') return Array.isArray(v) ? v.join(', ') : '';
   if (k === 'kind') return v === 'post' ? '글' : v === 'reply' ? '답글' : (v || '');
   if (k === 'use') return v === 'yes' ? '있음' : v === 'no' ? '없음' : '';
-  if (k === 'from') return { review:'리뷰 화면', feedback:'피드백 화면', browse:'둘러보기', offline:'오프라인 설문' }[v] || (v || '');
+  if (k === 'from') return { review:'리뷰 화면', feedback:'피드백 화면', browse:'둘러보기', offline:'직접 설문' }[v] || (v || '');
   if (k === 'age') return v || '미응답';
   if (k === 'stars') return v ? v : '';
   return v == null ? '' : String(v); };
