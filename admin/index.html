@@ -103,6 +103,7 @@ async function boot(){
     await load('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js');
   } catch (e) { return gate('<h2>불러오지 못했어요</h2><p>인터넷 연결을 확인하고 새로고침해 주세요.</p>'); }
   try { window.ADMIN_EMAILS = []; await load('admins.js?t=' + Date.now()); } catch (e) {}
+  try { await load('offline-survey.js?t=' + Date.now()); } catch (e) {}
   const app = firebase.initializeApp(cfg);
   auth = firebase.auth(app); fs = firebase.firestore(app);
   auth.onAuthStateChanged(u => u ? enter(u) : loginView());
@@ -183,10 +184,15 @@ function fetchAll(){
   fs.collection('config').doc('app').onSnapshot(d => { const x = d.exists ? d.data() : {}; PC.v = { notice:x.notice !== false, onb:x.onb !== false, survey:x.survey !== false }; PC.at = x.at || 0; PC.by = x.by || ''; drawPops(); }, e => { PC.err = e.code === 'permission-denied' ? 'perm' : (e.code || e.message); drawPops(); });
   drawPops();
   ['reviews', 'feedback', 'survey', 'packs'].forEach(n => {
-    fs.collection(n).limit(5000).onSnapshot(s => { D[n] = s.docs.map(d => Object.assign({ _id:d.id }, d.data())).sort((a, b) => (b.at || 0) - (a.at || 0)); ST.err[n] = null; ST.loaded |= 1; draw(); },
+    fs.collection(n).limit(5000).onSnapshot(s => { D[n] = s.docs.map(d => Object.assign({ _id:d.id }, d.data())).concat(n === 'survey' ? offlineSurvey() : []).sort((a, b) => (b.at || 0) - (a.at || 0)); ST.err[n] = null; ST.loaded |= 1; draw(); },
       e => { ST.err[n] = e.code || e.message; draw(); });
   });
 }
+/* 오프라인 설문(admin/offline-survey.js)을 응답 한 건씩으로 풀어서 앱 설문과 함께 보여 줌 */
+function offlineSurvey(){ const o = window.OFFLINE_SURVEY; if (!o || !o.rows) return []; const at = new Date(o.at + 'T12:00:00+09:00').getTime(), out = [];
+  o.rows.forEach(r => { for (let i = 0; i < (r.yes || 0); i++) out.push({ _id:`off-${r.age}-y${i}`, use:'yes', age:r.age, from:'offline', at });
+    for (let i = 0; i < (r.no || 0); i++) out.push({ _id:`off-${r.age}-n${i}`, use:'no', age:r.age, from:'offline', at }); });
+  return out; }
 function shell(){
   $('root').innerHTML = `<main>
     <section class="card" id="popC"><div class="row" style="justify-content:space-between"><div><h2>팝업 켜기·끄기</h2><p class="cap">끄면 본 사이트와 테스트 앱 모두에서 안 떠요. 지금 열려 있는 화면에도 바로 반영돼요.</p></div><span class="note" id="popAt"></span></div><div class="pops" id="pops"></div><div id="popMsg"></div></section>
@@ -287,7 +293,7 @@ const VAL = (k, x) => { const v = x[k];
   if (k === 'tags') return Array.isArray(v) ? v.join(', ') : '';
   if (k === 'kind') return v === 'post' ? '글' : v === 'reply' ? '답글' : (v || '');
   if (k === 'use') return v === 'yes' ? '있음' : v === 'no' ? '없음' : '';
-  if (k === 'from') return { review:'리뷰 화면', feedback:'피드백 화면', browse:'둘러보기' }[v] || (v || '');
+  if (k === 'from') return { review:'리뷰 화면', feedback:'피드백 화면', browse:'둘러보기', offline:'오프라인 설문' }[v] || (v || '');
   if (k === 'age') return v || '미응답';
   if (k === 'stars') return v ? v : '';
   return v == null ? '' : String(v); };
