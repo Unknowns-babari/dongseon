@@ -25,7 +25,7 @@ body{margin:0;background:light-dark(#dfe4ec,#080b12);color:var(--ink);font:16px/
 body.big{font-size:19px}
 .app{position:relative;max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg);box-shadow:0 0 0 1px var(--line);overflow:hidden}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);min-height:62px}
-header h1{flex:1;margin:0;font-size:1.15em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{flex:1 0 auto;max-width:58%;min-width:0;margin:0;font-size:1.15em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button,select{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .ib{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:10px;flex-shrink:0}
@@ -759,6 +759,8 @@ main.dt .dl>*{order:2}
 .web .stage.edit>.zoom{bottom:16px!important}
 .web .stage.edit>.keybar{left:436px}
 .jy{font-size:.74em;color:var(--sub);font-weight:500;white-space:nowrap}.wy{white-space:nowrap}
+.hpills{display:flex;gap:6px;flex:0 1 auto;min-width:0;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hpills::-webkit-scrollbar{display:none}.hpills .pill{flex-shrink:0}
+.tagpin.hz{display:none}
 </style>
 </head>
 <body>
@@ -1306,7 +1308,7 @@ function header(){
   const titles = { guide:'도시 소개', home:'동선팩 · 일본', detail:p.city + ' · ' + p.nights, book:'예약 내용', paid:'예약 완료', trip:'여행 중', make:'동선 만들기', src:'참고한 자료', set:'설정' };
   const back = { detail:'home', book:'detail', paid:'home', src:'home' }[S.scr];
   return (back ? `<button class="ib" aria-label="뒤로 가기" data-a="go" data-v="${back}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>` : '')
-    + `<h1>${isWeb() && S.scr === 'home' ? '<span class="brand">동선팩</span> <span class="xs sub" style="font-weight:500">일본 여행 동선을 예약까지 한 번에</span>' : esc(titles[S.scr])}</h1>${isWeb() ? `<div class="wnav">${[['home', '동선 찾기'], ['trip', '여행 중'], ['make', '동선 만들기'], ['set', '설정']].map(x => `<button class="${S.scr === x[0] ? 'on' : ''}" data-a="go" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>` : ''}${S.scr !== 'home' || S.cityOpen ? '<button class="ib hmb" data-a="gohome" aria-label="홈으로" title="홈으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>' : ''}<button class="pill upb" data-a="prefs" aria-haspopup="dialog">🎯 맞춤${prefCount() ? `<i class="cnt">${prefCount()}</i>` : ''}</button><button class="pill upb" data-a="upd" aria-haspopup="dialog">새 소식${updNew() ? '<i class="dot" aria-label="새 업데이트 있음"></i>' : ''}</button><button class="pill" data-a="fbk" aria-haspopup="dialog">피드백</button><button class="pill ${S.big ? 'on' : ''}" aria-pressed="${S.big}" data-a="big">가 큰 글씨</button>`;
+    + `<h1>${isWeb() && S.scr === 'home' ? '<span class="brand">동선팩</span> <span class="xs sub" style="font-weight:500">일본 여행 동선을 예약까지 한 번에</span>' : esc(titles[S.scr])}</h1>${isWeb() ? `<div class="wnav">${[['home', '동선 찾기'], ['trip', '여행 중'], ['make', '동선 만들기'], ['set', '설정']].map(x => `<button class="${S.scr === x[0] ? 'on' : ''}" data-a="go" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>` : ''}${S.scr !== 'home' || S.cityOpen ? '<button class="ib hmb" data-a="gohome" aria-label="홈으로" title="홈으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>' : ''}<div class="hpills"><button class="pill upb" data-a="prefs" aria-haspopup="dialog">🎯 맞춤${prefCount() ? `<i class="cnt">${prefCount()}</i>` : ''}</button><button class="pill" data-a="fbk" aria-haspopup="dialog">피드백</button><button class="pill ${S.big ? 'on' : ''}" aria-pressed="${S.big}" data-a="big">가 큰 글씨</button></div>`;
 }
 
 /* 일본 해안선: 대략적인 윤곽선 (위·경도) */
@@ -1863,9 +1865,8 @@ function settings(){
     ${it('🎯', '맞춤 설정', '좋아하는 카테고리·연령대·여행 날짜', 'data-a="prefs" aria-haspopup="dialog"', prefCount() ? `<i class="cnt">${prefCount()}</i> ›` : '›')}
     ${it('가', '큰 글씨', '글자를 크게 보여 줘요', `data-a="big" role="switch" aria-checked="${!!S.big}"`, `<span class="sw ${S.big ? 'on' : ''}"><i></i></span>`)}
    </ul>
-   <h3>도움말·소식</h3><ul>
+   <h3>도움말</h3><ul>
     ${it('📖', '이용 가이드', '사진과 함께 보는 사용법', 'data-a="sgde" aria-haspopup="dialog"')}
-    ${it('🆕', '새 소식', `업데이트 ${UPD.length}건`, 'data-a="upd" aria-haspopup="dialog"', updNew() ? '<i class="dot" aria-label="새 업데이트 있음"></i> ›' : '›')}
     ${it('💬', '피드백 남기기', '불편한 점이나 바라는 점', 'data-a="fbk" aria-haspopup="dialog"')}
    </ul>
    <h3>관리</h3><ul>
@@ -2886,8 +2887,8 @@ function syncOM(){
       const m = L.marker([x.la, x.lo], { icon:L.divIcon({ className:'omk', html:omPin(id, w, d), iconSize:null }), zIndexOffset:S.sel === id ? 1000 : w ? (w[0] === d ? 600 : 300) : x.o ? 0 : 100, keyboard:true, title:x.n });
       m.on('click', () => A.sel(id)); m.addTo(OM.layer); });
     if (!OP.done[p.city]) fetchPop(p.city);
-    if (OM.fitKey !== p.id){ OM.fitKey = p.id; const pts = cityPlaces(p.city).filter(id => !PL[id].o).map(id => [PL[id].la, PL[id].lo]);
-      const pan = document.querySelector('.epanel'); setTimeout(() => { OM.map.invalidateSize(); OM.map.fitBounds(pts, isWeb() ? { paddingTopLeft:[SIDE + 30, 112], paddingBottomRight:[30, 40] } : { paddingTopLeft:[30, 112], paddingBottomRight:[30, (pan ? pan.offsetHeight : 240) + 24] }); setTimeout(kickKo, 50); }, 0); }
+    if (OM.fitKey !== p.id + '|' + d){ OM.fitKey = p.id + '|' + d; const dayIds = (r[d] || []).filter(id => PL[id]); const pts = (dayIds.length ? dayIds : cityPlaces(p.city).filter(id => !PL[id].o)).map(id => [PL[id].la, PL[id].lo]);
+      const pan = document.querySelector('.epanel'); setTimeout(() => { OM.map.invalidateSize(); OM.map.fitBounds(pts, isWeb() ? { paddingTopLeft:[SIDE + 30, 112], paddingBottomRight:[30, 40], maxZoom:15 } : { paddingTopLeft:[30, 150], paddingBottomRight:[30, (pan ? pan.offsetHeight : 240) + 24], maxZoom:15 }); setTimeout(kickKo, 50); }, 0); }
   } catch (err) { OM.ok = false; OM.map = null; OM.el = null; setTimeout(render, 0); }
 }
 async function fetchPop(city, center, radius){
@@ -2951,12 +2952,18 @@ function syncHome(){
     } else if (moved) setTimeout(() => { HM.map.invalidateSize(); kickKo(); }, 0);
     HM.layer.clearLayers();
     Object.entries(CITY).forEach(([name, c]) => { const on = S.cityOpen && S.city === name, l = PACKS.filter(p => p.city === name), min = Math.min(...l.map(p => sum(items(p))));
-      const html = `<span class="cdot hd"></span><div class="tagpin ${on ? 'on' : ''} ${c.dy > 0 ? 'down' : ''}" style="--dx:${c.dx < 0 ? -30 : c.dx > 0 ? 30 : 0}%" role="button" aria-label="${name} 동선팩 ${l.length}개"><b>${name}</b><span>${l.length}개 · ₩${priceMan(min)}~</span></div>`;
+      const html = `<span class="cdot hd"></span><div class="tagpin ${on ? 'on' : ''} ${c.dy > 0 ? 'down' : ''}" data-n="${on ? 999 : l.length}" style="--dx:${c.dx < 0 ? -30 : c.dx > 0 ? 30 : 0}%" role="button" aria-label="${name} 동선팩 ${l.length}개"><b>${name}</b><span>${l.length}개 · ₩${priceMan(min)}~</span></div>`;
       L.marker([c.la, c.lo], { icon:L.divIcon({ className:'omk', html, iconSize:null }), zIndexOffset:on ? 1000 : 0, title:name }).on('click', () => A.city(name)).addTo(HM.layer); });
+    if (!HM.dc){ HM.dc = 1; HM.map.on('zoomend moveend', hmDeclutter); }
+    requestAnimationFrame(hmDeclutter);
   } catch (err) { OM.ok = false; HM.map = null; HM.el = null; setTimeout(render, 0); }
 }
 
 
+/* 홈 지도: 도시 이름표가 겹치면 동선이 적은 쪽은 점만 남김 */
+function hmDeclutter(){ if (!HM.el) return; const tags = [...HM.el.querySelectorAll('.tagpin')]; tags.forEach(t => t.classList.remove('hz'));
+  tags.sort((a, b) => (+b.dataset.n || 0) - (+a.dataset.n || 0)); const shown = [];
+  tags.forEach(t => { const r = t.getBoundingClientRect(); if (!r.width) return; const hit = shown.some(q => !(r.right < q.left - 2 || r.left > q.right + 2 || r.bottom < q.top - 2 || r.top > q.bottom + 2)); if (hit) t.classList.add('hz'); else shown.push(r); }); }
 /* ---------- 상세 화면 실제 지도 ---------- */
 const DM = { map:null, el:null, layer:null, key:'', args:null };
 window.__DMAP = (p, r, groups, d, vis, where) => { if (!OM.ok) return null; DM.args = { p, r, groups, d, vis, where }; return '<div class="map dmap lf"><div class="dslot"></div></div>'; };
@@ -3648,7 +3655,7 @@ document.addEventListener('keydown', e => { const el = $('upd'); if (e.key === '
     <li>예약·결제 화면은 흐름을 보여 주는 견본이라 실제로 예약되거나 돈이 나가지 않아요.</li>
     <li>요금·영업시간은 조사 시점 기준이라 실제와 다를 수 있어요.</li>
     <li>남겨 주신 리뷰·피드백·설문은 마케팅 전략론 과제 보고서에만 쓰여요.</li></ul>
-    <div class="nbtns"><button class="btn dark" data-ntc="gde">📖 가이드 보기</button><button class="btn" data-ntc="ok">닫기</button></div><button class="lnk" data-ntc="upd" style="border:0;background:none;color:var(--pri);font-weight:700;min-height:40px;width:100%">🆕 업데이트 내역 보기 ›</button></div></div>`;
+    <div class="nbtns"><button class="btn dark" data-ntc="gde">📖 가이드 보기</button><button class="btn" data-ntc="ok">닫기</button></div></div></div>`;
   el.hidden = false;
   const close = () => { el.hidden = true; el.innerHTML = ''; try { sessionStorage.setItem('dongseon-notice-v1', '1'); } catch (e) {} };
   el.addEventListener('click', e => { const t = e.target.closest('[data-ntc]'); if (t){ close(); if (t.dataset.ntc === 'upd') updOpen(); if (t.dataset.ntc === 'gde') gdeOpen(); } });
@@ -3656,7 +3663,7 @@ document.addEventListener('keydown', e => { const el = $('upd'); if (e.key === '
   setTimeout(() => { const b = el.querySelector('[data-ntc]'); b && b.focus(); }, 50);
 })();
 
-const DEV_BUILD = '11-30 09:02';
+const DEV_BUILD = '11-30 09:29';
 document.addEventListener('DOMContentLoaded', () => { const t = document.createElement('div'); t.className = 'devtag'; t.textContent = '개발 버전 · ' + DEV_BUILD; document.body.appendChild(t); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.scr === 'home' || S.scr === 'detail') render(); }, 150); });
 render();
