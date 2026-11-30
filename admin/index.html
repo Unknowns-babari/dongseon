@@ -62,6 +62,16 @@ td.d{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
 .app .row a{font-size:.88em}
 @media (max-width:900px){.apps{grid-template-columns:1fr}}
 @media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}main{padding:14px}}
+.pops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pop{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.pop .tx{flex:1;min-width:0}.pop b{display:block;font-size:.95em}.pop span{font-size:.8em;color:var(--sub)}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;border:0;padding:0;background:#c9c8c3;flex-shrink:0;min-height:0;transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.sw[aria-checked=true]{background:#1f9d55}.sw[aria-checked=true]::after{left:25px}
+.sw:disabled{opacity:.5;cursor:wait}
+.pst{font-size:.78em;font-weight:700;min-width:2.4em;text-align:center}
+.rules{white-space:pre;overflow:auto;font-size:.78em;background:var(--grid);border-radius:8px;padding:10px;margin:8px 0 0}
+@media (max-width:760px){.pops{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -141,7 +151,37 @@ function viewTabs(){
     ap.hidden = false;
   } else if (ap) ap.hidden = true;
 }
+const POPS = [
+  { k:'notice', t:'테스트 버전 안내', d:'처음 들어올 때 뜨는 "📢 테스트 버전 안내" 창' },
+  { k:'onb', t:'처음 맞춤 설정', d:'처음 온 사람에게 뜨는 "어떤 여행을 하고 싶으세요?" 화면' },
+  { k:'survey', t:'출시 의향 설문', d:'리뷰·피드백을 남긴 뒤 뜨는 "잠깐 설문 한 가지" 창' }
+];
+const PC = { v:{ notice:true, onb:true, survey:true }, at:0, by:'', busy:'', err:'' };
+const RULES = `    match /config/{id} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['${(window.ADMIN_EMAILS || []).join("', '")}'];
+    }`;
+function drawPops(){
+  if (!$('pops')) return;
+  $('pops').innerHTML = POPS.map(p => { const on = PC.v[p.k] !== false;
+    return `<div class="pop"><div class="tx"><b id="pl-${p.k}">${p.t}</b><span>${p.d}</span></div><span class="pst" style="color:${on ? '#1f9d55' : 'var(--mute)'}">${on ? '켜짐' : '꺼짐'}</span><button class="sw" role="switch" aria-checked="${on}" aria-labelledby="pl-${p.k}" data-p="${p.k}" ${PC.busy ? 'disabled' : ''}></button></div>`; }).join('');
+  $('pops').querySelectorAll('.sw').forEach(b => b.onclick = () => popSet(b.dataset.p, b.getAttribute('aria-checked') !== 'true'));
+  $('popAt').textContent = PC.at ? `마지막 변경 ${fmtD(PC.at)}${PC.by ? ' · ' + PC.by : ''}` : '';
+  $('popMsg').innerHTML = PC.err === 'perm'
+    ? `<p class="err" style="margin:10px 0 0">저장 권한이 없어요. Firebase 콘솔 → Firestore Database → 규칙(Rules)에서 맨 아래 <code>}</code> 두 개 바로 위에 아래 내용을 붙여 넣고 <b>게시</b>를 눌러 주세요.</p><pre class="rules">${esc(RULES)}</pre><button id="cpR" style="margin-top:8px">규칙 복사</button>`
+    : PC.err ? `<p class="err" style="margin:10px 0 0">저장하지 못했어요 (${esc(PC.err)})</p>` : '';
+  const c = $('cpR'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(RULES); c.textContent = '복사했어요'; } catch (e) { c.textContent = '직접 선택해서 복사해 주세요'; } };
+}
+async function popSet(k, on){
+  PC.busy = k; PC.err = ''; drawPops();
+  try { await fs.collection('config').doc('app').set({ [k]:on, at:Date.now(), by:(auth.currentUser && auth.currentUser.email) || '' }, { merge:true }); PC.v[k] = on; PC.at = Date.now(); }
+  catch (e) { PC.err = e.code === 'permission-denied' ? 'perm' : (e.code || e.message); }
+  PC.busy = ''; drawPops();
+}
 function fetchAll(){
+  fs.collection('config').doc('app').onSnapshot(d => { const x = d.exists ? d.data() : {}; PC.v = { notice:x.notice !== false, onb:x.onb !== false, survey:x.survey !== false }; PC.at = x.at || 0; PC.by = x.by || ''; drawPops(); }, e => { PC.err = e.code === 'permission-denied' ? 'perm' : (e.code || e.message); drawPops(); });
+  drawPops();
   ['reviews', 'feedback', 'survey', 'packs'].forEach(n => {
     fs.collection(n).limit(5000).onSnapshot(s => { D[n] = s.docs.map(d => Object.assign({ _id:d.id }, d.data())).sort((a, b) => (b.at || 0) - (a.at || 0)); ST.err[n] = null; ST.loaded |= 1; draw(); },
       e => { ST.err[n] = e.code || e.message; draw(); });
@@ -149,6 +189,7 @@ function fetchAll(){
 }
 function shell(){
   $('root').innerHTML = `<main>
+    <section class="card" id="popC"><div class="row" style="justify-content:space-between"><div><h2>팝업 켜기·끄기</h2><p class="cap">끄면 본 사이트와 테스트 앱 모두에서 안 떠요. 지금 열려 있는 화면에도 바로 반영돼요.</p></div><span class="note" id="popAt"></span></div><div class="pops" id="pops"></div><div id="popMsg"></div></section>
     <section class="tiles" id="tiles" aria-label="요약"></section>
     <section class="card"><div class="row" style="justify-content:space-between"><div><h2 id="trT">하루 새 기록</h2><p class="cap">막대에 마우스를 올리거나 눌러 그날 숫자를 봐요</p></div>
       <div class="row"><div class="seg" id="trS" aria-label="데이터 고르기"></div><div class="seg" id="dyS" aria-label="기간"></div></div></div><div id="trC"></div></section>

@@ -1489,10 +1489,19 @@ const isStreet = id => STREETS.has(id) || id === 'senso';
 const isExp = id => tagsOf(id).includes('exp');
 const grp2 = id => STREETS.has(id) ? '거리' : isExp(id) ? '체험' : PL[id].cat === '맛집' ? '맛집' : '관광';
 const catOk = (id, mf) => mf === '전체' || (mf === '맞춤' ? !S.likes.length || likeOk(id) : mf === '거리' ? isStreet(id) : mf === '체험' ? isExp(id) : mf === '관광' ? PL[id].cat === '관광' && !STREETS.has(id) && !isExp(id) : PL[id].cat === mf);
+/* 관리자 페이지에서 켜고 끄는 팝업 설정 (Firestore config/app) */
+const POP_KEY = 'dongseon-pop-v1';
+let POP = (() => { try { return Object.assign({ notice:true, onb:true, survey:true }, JSON.parse(localStorage.getItem(POP_KEY) || '{}')); } catch (e) { return { notice:true, onb:true, survey:true }; } })();
+function popApply(d){ POP = Object.assign({ notice:true, onb:true, survey:true }, d || {}); try { localStorage.setItem(POP_KEY, JSON.stringify({ notice:POP.notice, onb:POP.onb, survey:POP.survey })); } catch (e) {}
+  if (POP.onb === false && S.onb){ S.onb = 0; render(); }
+  else if (POP.onb !== false && !S.onb && !onbSeen() && S.scr === 'home' && !S.place){ S.onb = 1; render(); }
+  if (POP.notice === false){ const n = $('ntc'); if (n && !n.hidden){ n.hidden = true; n.innerHTML = ''; } }
+  if (POP.survey === false && SV.step){ SV.step = 0; svRender(); }
+  ntcGate(); }
 const ONB_KEY = 'dongseon-onb-v1';
 const onbSeen = () => { try { return !!localStorage.getItem(ONB_KEY); } catch (e) { return true; } };
 const onbSet = () => { try { localStorage.setItem(ONB_KEY, '1'); } catch (e) {} };
-if (!onbSeen()) S.onb = 1;
+if (!onbSeen() && POP.onb !== false) S.onb = 1;
 const byMatch = (a, b) => { const x = matchOf(a), y = matchOf(b); return (y.pct - x.pct) || (y.places - x.places); };
 const mBadge = p => { const m = matchOf(p); return (m ? `<span class="mbadge ${m.pct >= 75 ? 'hi' : m.pct >= 40 ? 'mid' : ''}">맞춤 ${m.pct}%</span>` : '') + (typeof aBadge === 'function' && !p.user ? aBadge(p) : '') + (typeof dBadge === 'function' ? dBadge(p) : ''); };
 function intChips(id){
@@ -2642,7 +2651,7 @@ let DB = null, ASSETS = null, REV = {}, revState = 'loading', LOCAL = false;
 const LREV = 'dongseon-local-reviews';
 /* 깃헙 버전: Firebase(Firestore)를 연결하면 리뷰와 동선팩을 모든 방문자가 함께 봐요 */
 async function setupFirebase(){
-  const cfg = window.FB_CONFIG; if (!cfg || !cfg.projectId || !cfg.apiKey) return false;
+  const cfg = window.FB_CONFIG; if (!cfg || !cfg.projectId || !cfg.apiKey){ ntcGate(); return false; }
   const load = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
   try {
     await load('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js');
@@ -2650,10 +2659,11 @@ async function setupFirebase(){
     const app = firebase.initializeApp(cfg), fs = firebase.firestore(app);
     DB = { collection:n => fs.collection(n) }; PDB = DB;
     ASSETS = { upload:async b => { const sm = await shrink(b, 720, 0.6); return { id:await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(sm); }) }; } };
+    fs.collection('config').doc('app').onSnapshot(d => popApply(d.exists ? d.data() : {}), () => ntcGate());
     fs.collection('packs').limit(500).onSnapshot(snap => { snap.docs.forEach(d => addUserPack(d.data())); if (['home', 'make'].includes(S.scr) && !S.place && !S.onb) render(); }, () => {});
     if (S.scr === 'make') render();
     return true;
-  } catch (e) { DB = null; PDB = null; ASSETS = null; return false; }
+  } catch (e) { DB = null; PDB = null; ASSETS = null; ntcGate(); return false; }
 }
 function setupLocal(){
   LOCAL = true; let all = []; try { all = JSON.parse(localStorage.getItem(LREV) || '[]'); } catch (e) { all = []; }
@@ -3337,7 +3347,7 @@ function svStore(){
   }
   return SV.store;
 }
-function svAsk(from){ if (SV.done) return; SV.from = from; SV.step = 1; setTimeout(svRender, 600); }
+function svAsk(from){ if (SV.done || POP.survey === false) return; SV.from = from; SV.step = 1; setTimeout(svRender, 600); }
 function svRender(){
   const el = $('srv');
   if (!SV.step){ el.hidden = true; el.innerHTML = ''; return; }
@@ -3645,7 +3655,9 @@ function updClose(){ const el = $('upd'); el.hidden = true; el.innerHTML = ''; r
 document.addEventListener('click', e => { const el = $('upd'); if (el.hidden) return; if (e.target.closest('[data-u="gde"]')){ el.hidden = true; el.innerHTML = ''; gdeOpen(); return; } if (e.target.closest('[data-u="x"]') || e.target === el) updClose(); });
 document.addEventListener('keydown', e => { const el = $('upd'); if (e.key === 'Escape' && !el.hidden){ e.stopImmediatePropagation(); updClose(); } }, true);
 /* ---------- 첫 화면 공지: 테스트용 시제품 ---------- */
-(function(){
+let ntcDone = false;
+function ntcGate(){ if (ntcDone) return; ntcDone = true; if (POP.notice !== false) ntcShow(); }
+function ntcShow(){
   const el = $('ntc'); let seen = false;
   try { seen = sessionStorage.getItem('dongseon-notice-v1') === '1'; } catch (e) {}
   if (seen) return;
@@ -3661,9 +3673,10 @@ document.addEventListener('keydown', e => { const el = $('upd'); if (e.key === '
   el.addEventListener('click', e => { const t = e.target.closest('[data-ntc]'); if (t){ close(); if (t.dataset.ntc === 'upd') updOpen(); if (t.dataset.ntc === 'gde') gdeOpen(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden){ e.stopImmediatePropagation(); close(); } }, true);
   setTimeout(() => { const b = el.querySelector('[data-ntc]'); b && b.focus(); }, 50);
-})();
+}
 
-const DEV_BUILD = '11-30 09:29';
+setTimeout(ntcGate, 2500);
+const DEV_BUILD = '11-30 13:44';
 document.addEventListener('DOMContentLoaded', () => { const t = document.createElement('div'); t.className = 'devtag'; t.textContent = '개발 버전 · ' + DEV_BUILD; document.body.appendChild(t); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.scr === 'home' || S.scr === 'detail') render(); }, 150); });
 render();
