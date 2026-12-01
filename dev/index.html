@@ -57,7 +57,7 @@ p{margin:0}.sub{color:var(--sub);font-size:.88em}.xs{font-size:.78em}
 .pin b{width:30px;height:30px;border-radius:50%;color:#fff;border:3px solid var(--card);display:grid;place-items:center;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .pin span{padding:1px 6px;border-radius:6px;background:var(--card);font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink)}
 .scale{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--sub);display:flex;flex-direction:column;gap:2px}
-.scale i{display:block;height:4px;border:2px solid var(--sub);border-top:0}
+.scale span{white-space:nowrap}.pin span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px}.pin.l span{top:50%;left:auto;right:100%;transform:translateY(-50%);margin:0 3px 0 0}.pin.r span{top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 3px}.scale i{display:block;width:100%;height:4px;border:2px solid var(--sub);border-top:0}
 .mapnote{position:absolute;right:8px;top:8px;font-size:11px;color:var(--sub);background:var(--card);padding:2px 6px;border-radius:6px}
 .maplinks{display:flex;gap:8px;flex-wrap:wrap}
 .maplinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--pri);font-weight:700;font-size:.88em;text-decoration:none}
@@ -1318,21 +1318,26 @@ function mapHTML(groups){
   const mid = pts.reduce((a, p) => a + p.la, 0) / pts.length, kx = Math.cos(mid * Math.PI / 180);
   const xs = pts.map(p => p.lo * kx), ys = pts.map(p => -p.la);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-  const W = 400, H = 300, pad = 46, rx = Math.max(maxX - minX, 0.004), ry = Math.max(maxY - minY, 0.004);
-  const s = Math.min((W - pad * 2) / rx, (H - pad * 2) / ry);
+  const W = 400, H = 300, pad = 50, pT = 62, pB = 54, rx = Math.max(maxX - minX, 0.004), ry = Math.max(maxY - minY, 0.004);
+  const s = Math.min((W - pad * 2) / rx, (H - pT - pB) / ry);
   const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-  const P = p => [W / 2 + (p.lo * kx - cx) * s, H / 2 + (-p.la - cy) * s];
+  /* 핀 겹침 풀기: 가까운 핀끼리 밀어내고, 이름표가 겹치면 위로 올려요 */
+  const XY = new Map(); groups.forEach(g => g.ids.forEach(id => XY.set(id, [W / 2 + (PL[id].lo * kx - cx) * s, pT + (H - pT - pB) / 2 + (-PL[id].la - cy) * s])));
+  const ks = [...XY.keys()];
+  for (let it = 0; it < 30; it++){ let mv = false; for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++){ const a = XY.get(ks[i]), b = XY.get(ks[j]); let dx = b[0] - a[0], dy = b[1] - a[1], dd = Math.hypot(dx, dy); if (dd >= 38) continue; if (dd < 0.01){ dx = 1; dy = 0; dd = 1; } const f = (38 - dd) / 2 / dd; a[0] -= dx * f; a[1] -= dy * f; b[0] += dx * f; b[1] += dy * f; mv = true; } ks.forEach(k => { const q = XY.get(k); q[0] = Math.min(W - 30, Math.max(30, q[0])); q[1] = Math.min(H - 34, Math.max(pT - 4, q[1])); }); if (!mv) break; }
+  const LS = new Map(); ks.forEach((k, i) => { const a = XY.get(k), wa = PL[k].k.length * 11 + 14; for (let j = 0; j < i; j++){ const b = XY.get(ks[j]), wb = PL[ks[j]].k.length * 11 + 14; if (Math.abs(a[0] - b[0]) < (wa + wb) / 2 + 4 && Math.abs(a[1] - b[1]) < 34){ const al = a[0] < b[0]; LS.set(k, al ? 'l' : 'r'); LS.set(ks[j], al ? 'r' : 'l'); } } });
+  const P = p => XY.get(p.id) || [W / 2, H / 2];
   const kmPer100 = 100 / s * 111.32; const nice = [0.1,0.2,0.5,1,2,5,10,20,50].find(v => v >= kmPer100 * 0.6) || 50; const barPx = nice / 111.32 * s;
   let lines = '', pins = '';
   groups.forEach(g => {
-    const xy = g.ids.map(id => P(PL[id]));
+    const xy = g.ids.map(id => XY.get(id));
     if (xy.length > 1 && !g.near) lines += `<polyline points="${xy.map(a => a.join(',')).join(' ')}" fill="none" stroke="${g.color}" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
-    g.ids.forEach((id, i) => { const [x, y] = xy[i]; pins += `<button class="pin" data-a="place" data-v="${id}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%" aria-label="${esc(PL[id].n)} 후기 보기"><b style="background:${g.color}">${g.near ? '·' : (g.label ? g.label + '-' : '') + (i + 1)}</b><span>${esc(PL[id].k)}</span></button>`; });
+    g.ids.forEach((id, i) => { const [x, y] = xy[i]; pins += `<button class="pin ${LS.get(id) || ''}" data-a="place" data-v="${id}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%" aria-label="${esc(PL[id].n)} 후기 보기"><b style="background:${g.color}">${g.near ? '·' : (g.label ? g.label + '-' : '') + (i + 1)}</b><span>${esc(PL[id].k)}</span></button>`; });
   });
   let grid = ''; for (let i = 1; i < 8; i++) grid += `<line x1="${i * 50}" y1="0" x2="${i * 50}" y2="300" stroke="var(--grid)" stroke-width="1"/>`; for (let i = 1; i < 6; i++) grid += `<line x1="0" y1="${i * 50}" x2="400" y2="${i * 50}" stroke="var(--grid)" stroke-width="1"/>`;
   return `<div class="map" role="img" aria-label="동선 지도: ${esc(groups.flatMap(g => g.ids.map(id => PL[id].n)).join(', '))}">
     <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">${grid}${lines}</svg>${pins}
-    <div class="scale"><span>${nice < 1 ? nice * 1000 + 'm' : nice + 'km'}</span><i style="width:${(barPx / W * 100).toFixed(1)}%"></i></div>
+    <div class="scale" style="width:${(barPx / W * 100).toFixed(1)}%"><span>${nice < 1 ? nice * 1000 + 'm' : nice + 'km'}</span><i></i></div>
     <div class="mapnote">실제 위치 비율 · 북쪽 위</div></div>`;
 }
 
@@ -3883,7 +3888,7 @@ function ntcShow(){
 }
 
 setTimeout(ntcGate, 2500);
-const DEV_BUILD = '12-01 00:02';
+const DEV_BUILD = '12-01 15:14';
 document.addEventListener('DOMContentLoaded', () => { const t = document.createElement('div'); t.className = 'devtag'; t.textContent = '개발 버전 · ' + DEV_BUILD; document.body.appendChild(t); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.scr === 'home' || S.scr === 'detail') render(); }, 150); });
 render();
