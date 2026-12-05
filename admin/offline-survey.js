@@ -4,7 +4,8 @@
 window.OFFLINE_SURVEY = {
   at: '2026-11-30',
   rows: [
-    { age:'30대', yes:5, no:2 },
+    { age:'20대', yes:17, no:13 },
+    { age:'30대', yes:17, no:6 },
     { age:'40대', yes:7, no:1 },
     { age:'50대', yes:8, no:3 }
   ]
