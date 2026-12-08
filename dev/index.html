@@ -85,7 +85,7 @@ p{margin:0}.sub{color:var(--sub);font-size:.88em}.xs{font-size:.78em}
 .btn{flex:1;min-height:54px;border-radius:12px;border:0;background:var(--pri);color:var(--priInk);font-weight:700;padding:0 12px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--ink)}
 .btn.dark{background:var(--ink);color:var(--bg)}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line)}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line)}
 nav button{height:62px;border:0;background:none;font-size:.85em;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button.on{color:var(--pri);font-weight:700}
 .warn{background:var(--warn);border:2px solid var(--warnLine);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;color:var(--warnInk)}
@@ -772,6 +772,52 @@ html.web .ctabs{left:436px}
 .trs .lb{display:inline-block;color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px;text-shadow:0 0 2px rgba(0,0,0,.35)}
 .trs .trmid{display:block;margin-top:2px}
 .rvinfo dd .trs{margin:2px 0}
+/* 혜택 탭 · 트립코인 · 기획전 · 인기 순위 · 창작가 · 항공권 연결 (시연용) */
+.coinbox{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:light-dark(#fffbeb,#2a2410);border:1px solid light-dark(#fde68a,#5c4a12)}
+.coinbox .row .sub{font-size:.84em}
+.coinbox .ctot{border-top:1px dashed light-dark(#fcd34d,#6b5714);padding-top:6px}
+.cplus{color:light-dark(#b45309,#fbbf24);white-space:nowrap}
+.coinbox .mkr{font-size:.86em;background:var(--card);border-radius:10px;padding:8px 10px;line-height:1.5}
+.coinhero{display:flex;flex-direction:column;gap:2px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#f59e0b,#c2410c);color:#fff}
+.coinhero b{font-size:2em;font-weight:900;line-height:1.25}
+.crule .row span{font-size:.9em}
+.coinsum{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid light-dark(#fde68a,#5c4a12);background:light-dark(#fffbeb,#2a2410);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.coinsum b{font-size:1.35em;display:block;font-weight:900}
+.promoban,.phero{display:flex;flex-direction:column;gap:3px;width:100%;margin-top:10px;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#1f4fbf,#7c3aed);color:#fff;text-align:left;font:inherit;cursor:pointer}
+.promoban b{font-size:1.15em;font-weight:900}
+.phero{margin-top:0;padding:22px 18px;cursor:default}
+.phero h2{margin:4px 0;color:#fff}
+.psec{display:flex;flex-direction:column;gap:2px}
+.psec .carousel{margin:4px -16px 0;padding:4px 16px 8px}
+.psec .ccard{flex-basis:78%}
+.stg .rk,.rlist .rk{width:28px;height:28px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.9em;background:var(--soft);color:var(--pri)}
+.stg .rk.top,.rlist .rk.top{background:var(--pri);color:var(--priInk)}
+.rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rlist button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.rlist .rc{width:6px;align-self:stretch;border-radius:4px;flex-shrink:0}
+.rlist .tx{flex:1;display:flex;flex-direction:column;gap:1px}
+.rlist .tx b{font-size:.92em;line-height:1.4}
+.rlist .price{font-size:.86em}.rlist .rt{color:var(--sub)}
+.push{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.16);text-align:left;color:inherit;font:inherit;cursor:pointer;animation:pushin .6s ease-out .3s both}
+.push .pi{width:42px;height:42px;border-radius:11px;background:var(--pri);display:grid;place-items:center;font-size:1.25em;flex-shrink:0}
+.push b{display:block;font-size:.95em;line-height:1.4}
+@keyframes pushin{from{transform:translateY(-28px);opacity:0}to{transform:none;opacity:1}}
+.flc{display:flex;flex-direction:column;gap:8px;padding:16px}
+.flc .fr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.flc .fr div{display:flex;flex-direction:column}.flc .fr b{font-size:1.3em;font-weight:900}
+.flc .fa{font-size:1.5em;color:var(--pri)}
+.flnext{display:flex;flex-direction:column;gap:10px}
+.flnext h3{margin:4px 0 0}
+.fldemo{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:.9em}
+.fldemo summary{cursor:pointer;font-weight:700;color:var(--sub)}
+.fldemo label{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-weight:700}
+.fldemo select,.fldemo input{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--card);color:var(--ink)}
+.mkban{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff}
+.mkban b{font-size:1.08em}
+.mkban ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.86em;line-height:1.5}
+.vfl{display:flex;flex-direction:column;gap:6px}
+.vfl .opt{min-height:52px;padding:10px 12px}
+nav button{font-size:.8em}
 </style>
 </head>
 <body>
@@ -1250,9 +1296,9 @@ function addUserPack(d){
   if (!days.length) return null;
   const tags = (Array.isArray(d.tags) ? d.tags : []).filter(t => typeof t === 'string').map(t => t.slice(0, 12)).slice(0, 4);
   const p = Object.assign(packObj(d.id, d.city, String(d.title || '').slice(0, 40) || '이름 없는 동선', String(d.sub || '').slice(0, 60), String(d.who || '').slice(0, 20), tags, days),
-    { user:true, by:String(d.by || '').slice(0, 20), at:+d.at || 0, draft:!!d.draft, mine:!!d.mine });
+    { user:true, by:String(d.by || '').slice(0, 20), at:+d.at || 0, draft:!!d.draft, mine:!!d.mine, vf:!!d.vf });
   const i = PACKS.findIndex(x => x.id === p.id);
-  if (i >= 0){ if (PACKS[i].mine) p.mine = true; if (PACKS[i].mine && PACKS[i].draft) return PACKS[i]; PACKS[i] = p; } else PACKS.push(p);
+  if (i >= 0){ if (PACKS[i].mine) p.mine = true; if (PACKS[i].vf) p.vf = true; if (PACKS[i].mine && PACKS[i].draft) return PACKS[i]; PACKS[i] = p; } else PACKS.push(p);
   return p;
 }
 MYP.forEach(d => addUserPack(Object.assign({}, d, { mine:true })));
@@ -1344,8 +1390,8 @@ function mapHTML(groups){
 /* ---------- screens ---------- */
 function header(){
   const p = pack();
-  const titles = { guide:'도시 소개', home:'동선팩 · ' + S.ct, detail:p.city + ' · ' + p.nights, book:'예약 내용', paid:'예약 완료', trip:'여행 중', make:'동선 만들기', src:'참고한 자료', set:'설정' };
-  const back = { detail:'home', book:'detail', paid:'home', src:'home' }[S.scr];
+  const titles = { guide:'도시 소개', home:'동선팩 · ' + S.ct, detail:p.city + ' · ' + p.nights, book:'예약 내용', paid:'예약 완료', trip:'여행 중', make:'동선 만들기', src:'참고한 자료', set:'설정', evt:'혜택', flight:'항공권 예약 완료', coin:'내 트립코인', promo:'시즌 기획전', rank:'이번 주 인기 동선' };
+  const back = { detail:S.dback || 'home', book:'detail', paid:'home', src:'home', flight:'evt', coin:'evt', promo:'evt', rank:'evt' }[S.scr];
   return (back ? `<button class="ib" aria-label="뒤로 가기" data-a="go" data-v="${back}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>` : '')
     + `<h1>${isWeb() && S.scr === 'home' ? '<span class="brand">동선팩</span> <span class="xs sub" style="font-weight:500">아시아 여행 동선을 예약까지 한 번에</span>' : esc(titles[S.scr])}</h1>${isWeb() ? `<div class="wnav">${[['home', '동선 찾기'], ['trip', '여행 중'], ['make', '동선 만들기'], ['set', '설정']].map(x => `<button class="${S.scr === x[0] ? 'on' : ''}" data-a="go" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>` : ''}${S.scr !== 'home' || S.cityOpen ? '<button class="ib hmb" data-a="gohome" aria-label="홈으로" title="홈으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>' : ''}<div class="hpills"><button class="pill upb" data-a="prefs" aria-haspopup="dialog">🎯 맞춤${prefCount() ? `<i class="cnt">${prefCount()}</i>` : ''}</button><button class="pill" data-a="fbk" aria-haspopup="dialog">피드백</button><button class="pill ${S.big ? 'on' : ''}" aria-pressed="${S.big}" data-a="big">가 큰 글씨</button></div>`;
 }
@@ -1360,7 +1406,7 @@ const JP = [
 function packCard(p){ const r = route(p), n = r.flat().length, foods = r.flat().filter(id => PL[id].cat === '맛집').length;
   return `<button class="card pack" data-a="open" data-v="${p.id}"><div class="cover" style="background:${p.color}"><b>${esc(p.title)}</b><span>${p.nights}</span>${mBadge(p)}</div>
     <div class="pbody"><p class="sub">${esc(p.sub)}</p>
-    <p>${p.user ? `<span class="badge ub">${p.draft ? '작성 중' : '여행자 등록'}</span> <span class="xs sub">${esc(p.who)}${p.by ? ' · ' + esc(p.by) : ''}</span>` : `<span class="badge">예약 인증</span> <span class="xs sub">${esc(p.who)} · 예시 작성자</span>`}${edited(p) ? ' <span class="tag">내가 바꾼 동선</span>' : ''}</p>
+    <p>${p.user ? `${p.vf ? '<span class="badge">예약 인증</span> ' : ''}<span class="badge ub">${p.draft ? '작성 중' : '여행자 등록'}</span> <span class="xs sub">${esc(p.who)}${p.by ? ' · ' + esc(p.by) : ''}</span>` : `<span class="badge">예약 인증</span> <span class="xs sub">${esc(p.who)} · 예시 작성자</span>`}${edited(p) ? ' <span class="tag">내가 바꾼 동선</span>' : ''}</p>
     <div class="row" style="margin-top:4px"><span class="sub">관광 ${n - foods}곳 · 맛집 ${foods}곳</span><span class="price">${won(sum(items(p)))}~ <span class="xs sub">2인·항공 제외</span></span></div></div></button>`; }
 const mw = () => ($('mn') && $('mn').clientWidth) || 390, mh = () => ($('mn') && $('mn').clientHeight) || 640;
 /* 점들을 화면(W×H)에 맞추는 투영: 실제 위·경도 비율 유지, 위(top)·아래(bottom) 여백 제외한 영역 가운데에 */
@@ -2721,7 +2767,7 @@ function detail(){
   return `<div class="dcol"><div class="dh"><div><h2>${esc(p.title)}</h2><p class="sub" style="margin-top:6px">${esc(p.sub)}</p>
     ${p.shareIn ? shareInBox(p) : ''}
     ${tourBox(p)}
-    <p style="margin-top:8px">${p.shareIn ? `<span class="badge ub" style="background:#fde68a;color:#7c2d12">가족 공유</span> <span class="xs sub">${esc(p.who)}</span>` : p.user ? `<span class="badge ub">${p.draft ? '작성 중' : '여행자 등록'}</span> <span class="xs sub">${esc(p.who)}${p.by ? ' · 만든 사람 ' + esc(p.by) : ''}</span>` : `<span class="badge">예약 인증</span> <span class="xs sub">예약 내역과 함께 올라온 동선이라는 설정의 샘플 · ${esc(p.who)}</span>`}</p>
+    <p style="margin-top:8px">${p.shareIn ? `<span class="badge ub" style="background:#fde68a;color:#7c2d12">가족 공유</span> <span class="xs sub">${esc(p.who)}</span>` : p.user ? `${p.vf ? '<span class="badge">예약 인증</span> ' : ''}<span class="badge ub">${p.draft ? '작성 중' : '여행자 등록'}</span> <span class="xs sub">${esc(p.who)}${p.by ? ' · 만든 사람 ' + esc(p.by) : ''}</span>` : `<span class="badge">예약 인증</span> <span class="xs sub">예약 내역과 함께 올라온 동선이라는 설정의 샘플 · ${esc(p.who)}</span>`}</p>
     ${p.draft ? '' : `<button class="btn shbtn" data-a="fshare">👨‍👩‍👧 가족에게 링크로 공유</button>`}
     ${p.draft ? `<div class="pubbox"><b>아직 등록 전이에요</b><span class="xs sub">편집에서 장소를 담은 뒤 등록하면 ${PDB ? '모든 사람이 볼 수 있어요' : '이 브라우저의 동선팩 목록에 올라가요'}.</span><div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" data-a="edit">장소 담기·편집</button><button class="btn dark" style="flex:1" data-a="publish">동선팩 등록하기</button></div>${S.pubMsg ? `<p class="xs" style="margin-top:6px;color:var(--pri);font-weight:700">${esc(S.pubMsg)}</p>` : ''}</div>` : S.pubMsg && p.mine ? `<p class="xs" style="margin-top:6px;color:#166534;font-weight:700">${esc(S.pubMsg)}</p>` : ''}</div>
   <div class="tabs" role="tablist"><button role="tab" class="${all ? 'on' : ''}" data-a="day" data-v="-1">전체</button>${r.map((x, i) => `<button role="tab" class="${!all && i === d ? 'on' : ''}" data-a="day" data-v="${i}">${i + 1}일차${S.tdate ? `<small>${dLab(addD(pDate(S.tdate), i))}</small>` : ''}</button>`).join('')}</div>${dateWarn(p)}</div>
@@ -2752,6 +2798,7 @@ function book(){
   ${p.hotel ? `<h3>숙소 고르기</h3>${(HT[p.city] || []).length ? `<div class="hlist">${hotelsFor(p).map(o => hotelCard(p, o, false)).join('')}</div>` : [[false, p.hotel], [true, p.up]].map(([u, h]) => `<button class="opt ${S.up === u ? 'on' : ''}" aria-pressed="${S.up === u}" data-a="up" data-v="${u}"><span class="grow"><b>${esc(h.name)}</b><span class="xs sub">2인 1실 · 예시 요금 · ${won(h.krw)}</span></span></button>`).join('')}` : '<p class="sub">당일치기라 숙소가 없어요.</p>'}
   <h3>함께 예약할 것</h3>${list.filter(i => i.id !== 'hotel').map(i => { const on = !S.off[i.id];
     return `<button class="opt ${on ? 'on' : ''}" aria-pressed="${on}" data-a="tog" data-v="${i.id}"><span class="box">${on ? check('#fff', 16) : ''}</span><span class="grow"><b style="font-size:.92em">${esc(i.name)}</b><span class="xs sub">${i.kind} · ${esc(i.detail)}</span></span><span class="price" style="font-size:.9em">${won(i.krw)}</span></button>`; }).join('') || '<p class="sub">입장권이 필요한 장소가 없어요.</p>'}
+  ${coinBox()}
   <p class="xs sub" data-noyen>${{ JPY:'엔화는 100엔≈837원', CNY:'위안화는 1위안≈200원', VND:'동화는 10,000동≈516원' }[CTRY[ctOf(p.city)].cur] ? { JPY:'엔화는 100엔≈837원', CNY:'위안화는 1위안≈200원', VND:'동화는 10,000동≈516원' }[CTRY[ctOf(p.city)].cur] + '으로 어림했어요. ' : ''}항공권은 따로예요.</p>`;
 }
 const check = (c, n) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
@@ -2762,6 +2809,7 @@ function paid(){
   return `<div class="ok"><i>${check('#fff', 32)}</i><h2>한 번에 예약됐어요</h2><p class="sub">${esc(pack().title)}</p></div>
   <div class="card list">${c.map(i => `<div class="row"><span style="font-size:.9em">${esc(i.name)}</span><span class="price" style="font-size:.9em">${won(i.krw)}</span></div>`).join('')}
   <div style="height:1px;background:var(--line)"></div><div class="row"><b>결제 금액 (2인)</b><b style="font-size:1.2em;color:var(--pri)">${won(sum(c))}</b></div></div>
+  ${coinPaid()}
   <div class="shend"><b>👨‍👩‍👧 함께 가는 가족에게 동선 보내기</b><span class="xs sub">링크를 받은 가족은 앱 설치 없이 같은 동선과 여행 날짜를 볼 수 있어요.</span><button class="btn shbtn" data-a="fshare">가족에게 링크로 공유</button></div>
   <p class="note">샘플 앱이라 실제 결제는 되지 않아요.</p>`;
 }
@@ -2814,6 +2862,7 @@ function make(){
   const M = S.mk || (S.mk = { city:S.city || '도쿄', n:3, tags:[] }), mine = PACKS.filter(p => p.mine);
   const TAGS = ['첫 해외여행', '맛집', '야경', '자연·힐링', '역사·문화', '쇼핑', '사진 명소', '아이와 함께', '부모님과', '혼자', '걷기 좋아함', '체험'];
   return `<div><h2>나만의 동선팩<br>만들어서 올리기</h2><p class="sub" style="margin-top:6px">도시와 기간을 정하고 장소를 담으면 동선팩 목록에 올라가요. ${PDB ? '등록한 동선팩은 <b>모든 사람</b>이 볼 수 있어요.' : '지금은 공유 저장소가 연결되지 않아 <b>이 브라우저에만</b> 저장돼요.'}</p></div>
+  ${makerBanner()}
   <div class="card mkf">
     <label for="mk-city">도시</label><select id="mk-city">${Object.keys(CTRY).map(k => `<optgroup label="${k}">${Object.keys(CITY).filter(c => ctOf(c) === k).map(c => `<option ${M.city === c ? 'selected' : ''}>${c}</option>`).join('')}</optgroup>`).join('')}</select>
     <label for="mk-n">기간</label><select id="mk-n">${[3, 4, 5].map(n => `<option value="${n}" ${M.n === n ? 'selected' : ''}>${n - 1}박 ${n}일</option>`).join('')}</select>
@@ -2822,10 +2871,11 @@ function make(){
     <label for="mk-who">누구와</label><select id="mk-who">${['혼자', '친구와 2인', '연인과 2인', '부모님과 2인', '가족 3인', '가족 4인'].map(w => `<option ${M.who === w ? 'selected' : ''}>${w}</option>`).join('')}</select>
     <label for="mk-by">만든 사람 (별명)</label><input id="mk-by" maxlength="20" placeholder="예: 여행러버" value="${esc(M.by || '')}">
     <span class="lbl">태그 (최대 3개)</span><div class="chips">${TAGS.map(t => `<button class="chip ${M.tags.includes(t) ? 'on' : ''}" data-a="mktag" data-v="${t}" aria-pressed="${M.tags.includes(t)}">${t}</button>`).join('')}</div>
+    ${vfPicker(M)}
     ${S.mkMsg ? `<p class="xs" style="color:#b42318;font-weight:700">${esc(S.mkMsg)}</p>` : ''}
     <button class="btn" style="flex:none;margin-top:6px" data-a="mkstart">장소 담으러 가기</button>
   </div>
-  ${mine.length ? `<h3 style="margin-top:6px">내가 만든 동선팩 ${mine.length}개</h3>${mine.map(packCard).join('')}` : ''}`;
+  ${mine.length ? `<h3 style="margin-top:6px">내가 만든 동선팩 ${mine.length}개</h3>${mine.map(packCard).join('')}` : ''}${makerStats(mine)}`;
 }
 
 function src(){
@@ -2841,10 +2891,11 @@ function footer(){
   if (S.scr === 'detail'){ const l = items(pack());
     return (S.edit ? '' : gdDock(pack())) + `<div class="foot"><div class="row"><span class="sub">숙소·교통·입장권 ${l.length}건 · 2인</span><b style="font-size:1.2em">${won(sum(l))}</b></div>
     <div class="btns"><button class="btn" data-a="go" data-v="book">이 동선대로 예약하기</button></div></div>`; }
-  if (S.scr === 'book'){ const c = chosen(); return `<div class="foot"><div class="row"><span class="sub">예약 ${c.length}건 · 2인</span><b style="font-size:1.2em">${won(sum(c))}</b></div><button class="btn" data-a="pay">한 번에 결제 (샘플)</button></div>`; }
+  if (S.scr === 'book'){ const c = chosen(); return `<div class="foot"><div class="row"><span class="sub">예약 ${c.length}건 · 2인</span><b style="font-size:1.2em">${won(sum(c))}</b></div><span class="xs sub" style="text-align:center;margin-top:-4px">🪙 결제하면 트립코인 ${cfmt(coinOf(sum(c)).base + coinOf(sum(c)).extra + (pack().shareIn ? COIN.share : 0))} 적립 (예시)</span><button class="btn" data-a="pay">한 번에 결제 (샘플)</button></div>`; }
   if (S.scr === 'paid') return `<div class="foot"><button class="btn" data-a="go" data-v="trip">여행 중 화면 미리 보기</button></div>`;
-  if (['guide','home','trip','make','set'].includes(S.scr)){
-    const t = [['home','동선 찾기','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5'],['trip','여행 중','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 8v4'],['make','동선 만들기','M12 5v14M5 12h14'],['set','설정','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z']];
+  if (S.scr === 'flight') return `<div class="foot"><button class="btn" data-a="flgo">${esc(flState().to)} 동선팩 전부 보기</button></div>`;
+  if (['guide','home','trip','make','evt','set'].includes(S.scr)){
+    const t = [['home','동선 찾기','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5'],['trip','여행 중','M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 8v4'],['make','동선 만들기','M12 5v14M5 12h14'],['evt','혜택','M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z'],['set','설정','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z']];
     return `<nav>${t.map(x => `<button class="${S.scr === x[0] ? 'on' : ''}" data-a="go" data-v="${x[0]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${x[2]}"/></svg>${x[1]}</button>`).join('')}</nav>`;
   }
   return '';
@@ -3247,7 +3298,7 @@ function render(){
   const full = S.scr === 'home' || (S.scr === 'detail' && S.edit);
   $('ft').innerHTML = footer();
   $('mn').className = full ? 'full' : S.scr === 'detail' ? 'dt' : '';
-  $('mn').innerHTML = ({ guide, home, detail, book, paid, trip, make, src, set:settings })[S.scr]();
+  $('mn').innerHTML = ({ guide, home, detail, book, paid, trip, make, src, set:settings, evt, flight, coin, promo, rank })[S.scr]();
   $('ft').innerHTML = footer();
   $('sh').innerHTML = sheet() || pickSheet();
   applyView();
@@ -3396,9 +3447,9 @@ const A = {
   mktag:v => { const M = S.mk; mkRead(); M.tags = M.tags.includes(v) ? M.tags.filter(t => t !== v) : M.tags.concat(v).slice(-3); render(); },
   mkstart:() => { const M = mkRead(); if (!M.title){ S.mkMsg = '동선팩 제목을 적어 주세요.'; render(); return; }
     const id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const d = { id, city:M.city, title:M.title, sub:M.sub, who:M.who, tags:M.tags, by:M.by, days:Array.from({ length:M.n }, () => []), draft:true, at:Date.now() };
+    const d = { id, city:M.city, title:M.title, sub:M.sub, who:M.who, tags:M.tags, by:M.by, days:Array.from({ length:M.n }, () => []), draft:true, at:Date.now(), vf:M.vf && M.vf.split(':')[0] === M.city ? 1 : 0 };
     MYP.push(d); saveMyp(); const p = addUserPack(Object.assign({}, d, { mine:true })); if (!p) return;
-    S.mk = { city:M.city, n:3, tags:[] }; S.mkMsg = ''; S.pubMsg = ''; S.pid = id; S.city = M.city; S.day = 0; S.scr = 'detail'; S.edit = true; render(); },
+    S.mk = { city:M.city, n:3, tags:[], vf:'' }; S.mkMsg = ''; S.pubMsg = ''; S.pid = id; S.city = M.city; S.day = 0; S.scr = 'detail'; S.edit = true; render(); },
   publish:async () => { const p = pack(); if (!p || !p.draft) return; const days = route(p), cnt = days.flat().length;
     if (cnt < 3){ S.pubMsg = '장소를 3곳 이상 담아 주세요.'; S.edit = false; render(); return; }
     const doc = { id:p.id, city:p.city, title:p.title, sub:p.sub, who:p.who, tags:p.tags, days:days.map(x => x.join(',')), at:Date.now(), by:p.by };
@@ -3664,6 +3715,7 @@ function shrRender(){
   const url = shareUrl();
   el.innerHTML = `<div class="fkbox"><div class="bh"><h2 id="shrt">👨‍👩‍👧 가족에게 공유</h2><button class="ib" data-sh="x" aria-label="닫기">✕</button></div><div class="bb">
     <p class="xs sub" style="margin:0">링크를 받은 가족은 앱을 깔지 않아도 지금 고친 동선 그대로 지도와 함께 볼 수 있어요. 로그인도 필요 없어요.</p>
+    <p class="xs" style="margin:0;color:var(--pri);font-weight:700">🪙 받은 사람이 이 링크로 예약하면 두 사람 모두 트립코인 ${cfmt(COIN.share)} (예시)</p>
     <label>보내는 사람 (선택)<input id="shf" maxlength="20" placeholder="예: 큰딸 지민" value="${esc(SH.from)}"></label>
     <label>한마디 (선택)<textarea id="shm" maxlength="200" placeholder="예: 엄마 아빠, 둘째 날은 천천히 걷는 코스로 짰어요!">${esc(SH.memo)}</textarea></label>
     ${S.tdate ? `<label class="cb"><input type="checkbox" id="shd" ${SH.date ? 'checked' : ''}> 여행 날짜(${dLab(pDate(S.tdate))}${tripLen() ? ' ~ ' + dLab(pDate(S.tend)) : ''})도 같이 보내기</label>` : ''}
@@ -3887,8 +3939,187 @@ function ntcShow(){
   setTimeout(() => { const b = el.querySelector('[data-ntc]'); b && b.focus(); }, 50);
 }
 
+/* ---------- 혜택: 트립코인 · 기획전 · 인기 순위 · 창작가 · 항공권 연결 (2026-12-08 · 시연용 예시 화면) ---------- */
+/* 적립 비율은 화면 예시를 위한 가정 (실제 트립닷컴 정책 아님) */
+const COIN = { base:0.01, pack:0.02, maker:0.01, share:1000 };
+const COIN_KEY = 'dongseon-coin-v1', PB_KEY = 'dongseon-packbook-v1';
+let WAL = []; try { WAL = JSON.parse(localStorage.getItem(COIN_KEY) || '[]') || []; } catch (e) { WAL = []; }
+let PBK = {}; try { PBK = JSON.parse(localStorage.getItem(PB_KEY) || '{}') || {}; } catch (e) { PBK = {}; }
+const saveWal = () => { try { localStorage.setItem(COIN_KEY, JSON.stringify(WAL.slice(-60))); localStorage.setItem(PB_KEY, JSON.stringify(PBK)); } catch (e) {} };
+const coinBal = () => WAL.reduce((a, x) => a + (+x.n || 0), 0);
+const cfmt = n => Math.round(n).toLocaleString('ko-KR');
+const pctT = r => +(r * 100).toFixed(1) + '%';
+const coinOf = krw => ({ base:Math.round(krw * COIN.base), extra:Math.round(krw * COIN.pack), maker:Math.round(krw * COIN.maker) });
+const COINNOTE = '<span data-noyen>적립 비율은 화면 예시를 위한 가정이에요. 실제 트립닷컴 정책이 아니에요. 1코인은 1원으로 어림했어요.</span>';
+const season = () => { const m = new Date().getMonth() + 1; return m === 12 || m <= 2 ? '겨울방학·졸업 시즌' : m >= 6 && m <= 8 ? '여름방학·휴가 시즌' : '연휴 시즌'; };
+const hsh = v => [...String(v)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/* 예약 화면: 한 번에 예약할 때 쌓이는 코인 */
+function coinBox(){
+  const p = pack(), c = coinOf(sum(chosen())), sh = p.shareIn ? COIN.share : 0;
+  return `<div class="coinbox"><b>🪙 이 동선대로 한 번에 예약하면</b>
+   <div class="row"><span class="sub">따로따로 예약해도 받는 기본 적립 (${pctT(COIN.base)})</span><span>${cfmt(c.base)}</span></div>
+   <div class="row"><span class="sub">동선팩으로 한 번에 예약하면 추가 (+${pctT(COIN.pack)})</span><b class="cplus">+${cfmt(c.extra)}</b></div>
+   ${sh ? `<div class="row"><span class="sub">공유 링크로 예약한 보상</span><b class="cplus">+${cfmt(sh)}</b></div>` : ''}
+   <div class="row ctot"><b>트립코인 합계</b><b>${cfmt(c.base + c.extra + sh)}</b></div>
+   <span class="xs sub">${COINNOTE}</span></div>`;
+}
+/* 예약 완료 화면: 적립 결과 + 작성자 보상 */
+function coinPaid(){
+  const L = S.lastPay; if (!L) return '';
+  return `<div class="coinbox"><b>🪙 트립코인 ${cfmt(L.base + L.extra + L.share)} 적립됐어요</b>
+   <span class="xs sub">기본 ${cfmt(L.base)} + 동선팩 한 번에 예약 ${cfmt(L.extra)}${L.share ? ` + 공유 링크 보상 ${cfmt(L.share)}` : ''}</span>
+   <div class="mkr">✍️ ${L.mine ? '내가 만든 동선이라 <b>작성자 보상</b>도 받았어요.' : `이 동선을 올린 <b>${esc(L.by)}</b>에게도`} 예약 금액의 ${pctT(COIN.maker)}(${cfmt(L.maker)})가 트립코인으로 가요.</div>
+   ${L.share ? `<div class="mkr">🔗 링크를 보낸 <b>${esc(L.from || '가족')}</b>에게도 ${cfmt(COIN.share)}코인이 가요.</div>` : ''}
+   <button class="pill" style="align-self:flex-start" data-a="go" data-v="coin">내 트립코인 보기 ›</button>
+   <span class="xs sub">${COINNOTE}</span></div>`;
+}
+
+/* 혜택 탭 */
+function evt(){
+  const ct = S.ct === '한국' ? '일본' : S.ct, top = rankList(ct).slice(0, 3);
+  const it = (ic, t, d, v) => `<li><button class="sti" data-a="go" data-v="${v}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${t}</b><span class="xs sub">${d}</span></span><span class="rt">›</span></button></li>`;
+  return `<div class="stg">
+   <button class="coinsum" data-a="go" data-v="coin"><span class="grow"><span class="xs sub">내 트립코인</span><b>🪙 ${cfmt(coinBal())}</b></span><span class="pill">내역 보기 ›</span></button>
+   <button class="promoban" data-a="go" data-v="promo"><span class="xs">기획전 · ${season()}</span><b>🎓 졸업여행·첫 휴가 동선팩</b><span class="xs">처음 가는 해외여행, 친구와 떠나는 졸업여행 동선을 모았어요 ›</span></button>
+   <h3>🔥 이번 주 인기 동선 · ${CTRY[ct].f} ${ct}</h3>
+   <ul>${top.map((p, i) => `<li><button class="sti" data-a="open" data-v="${p.id}"><span class="rk top">${i + 1}</span><span class="tx"><b>${esc(p.title)}</b><span class="xs sub">${esc(p.city)} · ${p.nights} · ${won(sum(items(p)))}~</span></span><span class="rt">›</span></button></li>`).join('')}
+    <li><button class="sti" data-a="go" data-v="rank"><span class="tx"><b style="color:var(--pri)">전체 순위 보기</b></span><span class="rt">›</span></button></li></ul>
+   <h3>함께 만들고 함께 받기</h3><ul>
+    ${it('✍️', '동선팩 창작가 모집', '다녀온 동선을 올리면 예약 인증 배지와 트립코인', 'make')}
+    ${it('🔗', '공유하고 같이 받기', `공유 링크로 예약하면 보낸 사람·받은 사람 모두 ${cfmt(COIN.share)}코인`, 'coin')}
+   </ul>
+   <h3>이런 순간에도 동선팩이 떠요</h3><ul>
+    ${it('✈️', '항공권 예약 직후', '예약 완료 화면에서 그 도시 동선팩으로 바로 연결', 'flight')}
+   </ul>
+   <p class="xs sub" style="margin:10px 2px 0">이 탭의 적립 비율과 순위는 시연을 위한 예시예요.</p>
+  </div>`;
+}
+
+/* 내 트립코인 */
+function coin(){
+  const b = coinBal(), l = WAL.slice().reverse();
+  return `<div class="coinhero"><span class="xs">내 트립코인 (시연)</span><b>🪙 ${cfmt(b)}</b><span class="xs">다음 예약 때 결제 금액에서 쓸 수 있어요</span></div>
+  <h3>이렇게 쌓여요 <span class="xs sub" style="font-weight:500">(예시 비율)</span></h3>
+  <div class="card list crule">
+   <div class="row"><span>🧾 숙소·교통·입장권 예약</span><b>${pctT(COIN.base)}</b></div>
+   <div class="row"><span>🧳 동선팩으로 한 번에 예약하면</span><b class="cplus">+${pctT(COIN.pack)}</b></div>
+   <div class="row"><span>✍️ 내 동선으로 다른 사람이 예약하면</span><b>${pctT(COIN.maker)}</b></div>
+   <div class="row"><span>🔗 공유 링크로 예약하면 보낸 사람·받은 사람 모두</span><b>${cfmt(COIN.share)}</b></div>
+  </div>
+  <h3>적립 내역</h3>
+  ${l.length ? `<div class="card list">${l.map(x => `<div class="row"><span class="grow"><b style="font-size:.9em">${esc(x.k)}</b><span class="xs sub" style="display:block">${esc(x.t)} · ${new Date(x.at).toLocaleDateString('ko-KR')}</span></span><b class="cplus">+${cfmt(x.n)}</b></div>`).join('')}</div>
+    <button class="pill" style="align-self:center" data-a="coinclr">시연 내역 지우기</button>`
+   : `<p class="sub">아직 적립 내역이 없어요. 동선팩을 골라 「이 동선대로 예약하기」를 눌러 보세요.</p><button class="btn" style="flex:none" data-a="gohome">동선팩 보러 가기</button>`}
+  <p class="note">${COINNOTE} 내역은 이 브라우저에만 저장돼요.</p>`;
+}
+
+/* 인기 순위 (예시): 샘플 점수 + 이 브라우저에서 예약한 횟수 */
+function rankList(ct){
+  return PACKS.filter(p => !p.draft && !p.shareIn && ctOf(p.city) === ct).map(p => [p, hsh(p.id) % 300 + ((PBK[p.id] || {}).n || 0) * 1000])
+    .sort((a, b) => b[1] - a[1]).map(x => x[0]);
+}
+function rank(){
+  const ct = CTRY[S.rct] ? S.rct : (S.ct === '한국' ? '일본' : S.ct), l = rankList(ct).slice(0, 10);
+  const fresh = PACKS.filter(p => p.user && !p.draft && !p.shareIn).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 5);
+  return `<p class="sub">일주일 동안 예약이 많은 동선 순서예요. 순위에 오르면 기획전과 첫 화면에 소개되고, 작성자도 트립코인을 더 받아요.</p>
+  <div class="tagrow" style="padding:0">${Object.keys(CTRY).map(k => `<button class="chip ${k === ct ? 'on' : ''}" data-a="rct" data-v="${k}" aria-pressed="${k === ct}">${CTRY[k].f} ${k}</button>`).join('')}</div>
+  <ol class="rlist">${l.map((p, i) => { const b = (PBK[p.id] || {}).n || 0;
+    return `<li><button data-a="open" data-v="${p.id}"><span class="rk ${i < 3 ? 'top' : ''}">${i + 1}</span><span class="rc" style="background:${p.color}"></span><span class="tx"><b>${esc(p.title)}</b><span class="xs sub">${esc(p.city)} · ${p.nights} · ${esc(p.who)}${p.vf || !p.user ? ' · 예약 인증' : ''}</span><span class="price">${won(sum(items(p)))}~${b ? ` <b class="xs" style="color:var(--pri)">· 이 브라우저에서 예약 ${b}건</b>` : ''}</span></span><span class="rt" aria-hidden="true">›</span></button></li>`; }).join('')}</ol>
+  ${fresh.length ? `<h3>새로 올라온 여행자 동선</h3>${fresh.map(packCard).join('')}` : ''}
+  <p class="note">순위는 화면 예시예요. 실제 서비스에서는 일주일 예약 수로 매겨요. 시연용으로 이 브라우저에서 예약한 동선은 위로 올라가요.</p>`;
+}
+
+/* 시즌 기획전 */
+function promo(){
+  const L = PACKS.filter(p => !p.user && ctOf(p.city) !== '한국'), byP = (a, b) => sum(items(a)) - sum(items(b));
+  const sec = [
+    ['✈️ 처음 가는 해외여행', '이동이 짧고 헤매지 않게 짠 동선', L.filter(p => p.tags.includes('첫 해외여행')).sort(byP)],
+    ['🎓 친구와 졸업여행', '친구와 2인 기준 동선', L.filter(p => p.who === '친구와 2인')],
+    ['💰 예산 가벼운 2박 3일', '숙소·교통·입장권 합계가 낮은 순', L.filter(p => route(p).length === 3).sort(byP)]
+  ];
+  const cc = p => { const r = route(p).flat(); return `<button class="ccard" data-a="open" data-v="${p.id}"><span class="cstrip" style="background:${p.color}">${esc(p.city)} · ${p.nights}</span><b>${esc(p.title)}</b><span class="xs sub">${esc(p.who)} · ${r.length}곳 · ${r.slice(0, 3).map(id => esc(PL[id].k)).join(' → ')}${r.length > 3 ? ' …' : ''}</span><span class="price">${won(sum(items(p)))}~</span></button>`; };
+  return `<div class="phero"><span class="xs">${season()} 기획전</span><h2>졸업여행·첫 휴가<br>동선팩 모음</h2><span class="xs">다녀온 사람의 동선 그대로, 예약까지 한 번에</span></div>
+  ${sec.map(([t, d, l]) => `<div class="psec"><h3>${t}</h3><span class="xs sub">${d} · ${l.length}개</span><div class="carousel">${l.slice(0, 8).map(cc).join('')}</div></div>`).join('')}
+  <div class="coinbox"><b>🪙 기획전 동선도 한 번에 예약하면 트립코인 추가</b><span class="xs sub">기본 ${pctT(COIN.base)} + 동선팩 한 번에 예약 ${pctT(COIN.pack)} (예시 비율)</span></div>
+  <p class="note">기획전 구성은 시연용 예시예요. 동선과 요금은 앱의 다른 동선팩과 같은 샘플 자료예요.</p>`;
+}
+
+/* 항공권 예약 직후 → 동선팩 연결 (샘플 화면) */
+const FL_CITIES = () => Object.keys(CITY).filter(c => ctOf(c) !== '한국' && c !== '교토');
+function flState(){
+  if (!S.fl){ const t0 = pDate(S.tdate), d0 = t0 && t0 > new Date() ? t0 : addD(new Date(), 30); S.fl = { to:'오사카', d:ymd(d0), n:3 }; }
+  return S.fl;
+}
+function flApply(F){ S.tdate = F.d; S.tend = ymd(addD(pDate(F.d), F.n - 1)); try { localStorage.setItem(TD_KEY, S.tdate); localStorage.setItem(TE_KEY, S.tend); } catch (e) {} }
+function flight(){
+  const F = flState(), d0 = pDate(F.d), d1 = addD(d0, F.n - 1), l = PACKS.filter(p => p.city === F.to && !p.draft && !p.shareIn), fit = l.filter(p => route(p).length === F.n);
+  const keep = [S.tdate, S.tend]; S.tdate = F.d; S.tend = ymd(d1);
+  const recs = dsort(fit.length ? fit : l).slice(0, 3).map(packCard).join('');
+  S.tdate = keep[0]; S.tend = keep[1];
+  return `<button class="push" data-a="flgo"><span class="pi" aria-hidden="true">🧳</span><span class="grow"><span class="xs sub">트립닷컴 · 방금</span><b>${esc(F.to)} 가시나요? 현지 일정은 동선팩으로</b><span class="xs">${dLab(d0)}~${dLab(d1)} ${nbT(F.n)}에 맞는 동선팩 ${fit.length || l.length}개가 있어요</span></span></button>
+  <div class="card flc"><div class="row"><b>✈️ 항공권 예약 완료</b><span class="badge" style="background:#dcfce7;color:#166534">예약 확정</span></div>
+   <div class="fr"><div><b>인천</b><span class="xs sub">ICN · 출발</span></div><span class="fa" aria-hidden="true">✈</span><div style="text-align:right"><b>${esc(F.to)}</b><span class="xs sub">${CTRY[ctOf(F.to)].f} ${ctOf(F.to)} · 도착</span></div></div>
+   <div class="row"><span class="sub">가는 날</span><b>${dLab(d0)}</b></div>
+   <div class="row"><span class="sub">오는 날</span><b>${dLab(d1)}</b></div>
+   <div class="row"><span class="sub">탑승객</span><b>성인 2명</b></div>
+   <span class="xs sub">샘플 화면이에요. 실제 항공권 예약은 아니에요.</span></div>
+  <div class="flnext"><h3>이제 ${esc(F.to)}에서 뭐 하지?</h3><span class="xs sub">항공권 날짜를 그대로 넘겨서, 그 날짜에 쉬는 곳이 없는지까지 확인한 동선팩을 보여 줘요.</span>
+   ${recs || '<p class="sub">이 도시는 아직 동선팩이 없어요.</p>'}</div>
+  <details class="fldemo"><summary>시연용: 도시·날짜 바꿔 보기</summary>
+   <label>도착 도시<select id="fl-to">${Object.keys(CTRY).filter(k => k !== '한국').map(k => `<optgroup label="${k}">${FL_CITIES().filter(c => ctOf(c) === k).map(c => `<option ${c === F.to ? 'selected' : ''}>${c}</option>`).join('')}</optgroup>`).join('')}</select></label>
+   <label>가는 날<input type="date" id="fl-d" value="${F.d}"></label>
+   <label>기간<select id="fl-n">${[2, 3, 4, 5].map(n => `<option value="${n}" ${n === F.n ? 'selected' : ''}>${nbT(n)}</option>`).join('')}</select></label>
+  </details>`;
+}
+
+/* 동선팩 창작가 (동선 만들기 화면에 덧붙임) */
+function makerBanner(){
+  return `<div class="mkban"><b>✍️ 동선팩 창작가 모집</b><span class="xs">다녀온 여행 동선을 올리고 혜택을 받아 보세요</span>
+   <ol><li><b>예약 인증 배지</b> · 트립닷컴 예약 기록과 맞으면 실제로 다녀온 동선으로 표시</li><li><b>트립코인 보상</b> · 내 동선으로 예약이 생기면 예약 금액의 ${pctT(COIN.maker)} (예시)</li><li><b>기획전·인기 순위 소개</b> · 많이 예약된 동선은 혜택 탭과 기획전에</li></ol></div>`;
+}
+const VF_SAMPLE = c => { const t = new Date(), h = CITY[c] ? CITY[c].hotel : '호텔'; return [[c + ':1', addD(t, -62), `${h} 2박 · 입장권 2건`], [c + ':2', addD(t, -130), `${h} 1박 · 교통 1건`]]; };
+function vfPicker(M){
+  return `<span class="lbl">예약 기록 연결 <span class="xs sub" style="font-weight:500">(선택 · 예약 인증 배지)</span></span>
+   <div class="vfl">${VF_SAMPLE(M.city).map(([id, d, t]) => { const on = M.vf === id;
+     return `<button class="opt ${on ? 'on' : ''}" aria-pressed="${on}" data-a="mkvf" data-v="${id}"><span class="box">${on ? check('#fff', 16) : ''}</span><span class="grow"><b style="font-size:.9em">${esc(M.city)} 여행 · ${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} 출발</b><span class="xs sub" style="display:block">${esc(t)} · 트립닷컴 예약 기록 (샘플)</span></span></button>`; }).join('')}</div>
+   <span class="xs sub">이 도시를 트립닷컴으로 예약한 기록을 연결하면 동선에 <span class="badge">예약 인증</span> 배지가 붙어요. 실제로 다녀온 동선만 인증돼서 광고·협찬 걱정이 줄어요.</span>`;
+}
+function makerStats(mine){
+  const pub = mine.filter(p => !p.draft); if (!pub.length) return '';
+  return `<h3 style="margin-top:6px">✍️ 내 동선 성과</h3><div class="card list">${pub.map(p => { const b = PBK[p.id] || { n:0, krw:0 };
+    return `<div class="row"><span class="grow"><b style="font-size:.9em">${esc(p.title)}</b><span class="xs sub" style="display:block">${p.vf ? '예약 인증 · ' : ''}이 동선으로 예약 ${b.n}건</span></span><b class="cplus">+${cfmt(b.krw * COIN.maker)}</b></div>`; }).join('')}
+    <span class="xs sub">내 동선으로 생긴 예약과 받은 트립코인이에요. 시연용이라 이 브라우저에서 예약한 것도 셈해요.</span></div>`;
+}
+
+/* 동작 */
+{
+  const _open = A.open, _go = A.go;
+  A.open = v => { const from = S.scr; if (from === 'flight') flApply(flState()); S.dback = ['promo', 'rank', 'flight', 'evt', 'coin', 'make'].includes(from) ? from : 'home'; _open(v); };
+  A.go = v => { if (['home', 'trip', 'make', 'set', 'evt'].includes(v)) S.dback = v === 'make' ? 'make' : ''; _go(v); };
+  A.pay = () => { const p = pack(), t = sum(chosen()), c = coinOf(t), sh = p.shareIn ? COIN.share : 0, mine = !!p.mine && !p.draft, at = Date.now();
+    S.lastPay = { base:c.base, extra:c.extra, share:sh, maker:c.maker, mine, by:p.user ? (p.by || '여행자') : '작성자(예시)', from:p.shareIn && p.shareIn.f };
+    WAL.push({ k:'동선팩 예약 적립', t:p.title, n:c.base + c.extra, at });
+    if (sh) WAL.push({ k:'공유 링크 예약 보상', t:p.title, n:sh, at });
+    if (mine) WAL.push({ k:'작성자 보상', t:p.title, n:c.maker, at });
+    const o = PBK[p.id] || { n:0, krw:0 }; PBK[p.id] = { n:o.n + 1, krw:o.krw + t };
+    saveWal(); go({ scr:'paid', shared:false }); };
+  A.coinclr = () => { WAL = []; PBK = {}; saveWal(); render(); };
+  A.rct = v => { S.rct = v; render(); };
+  A.mkvf = v => { const M = S.mk; mkRead(); M.vf = M.vf === v ? '' : v; render(); };
+  A.flgo = () => { const F = flState(); flApply(F); S.ct = ctOf(F.to); try { localStorage.setItem('dongseon-ct', S.ct); } catch (e) {}
+    S.dback = ''; A.gtocity(F.to); setTimeout(() => toast(`항공권 날짜(${dLab(pDate(S.tdate))}~${dLab(pDate(S.tend))})를 여행 날짜로 넣었어요`), 300); };
+}
+document.addEventListener('change', e => { const t = e.target; if (!t || !t.id) return;
+  if (t.id === 'mk-city'){ mkRead(); render(); return; }
+  if (/^fl-/.test(t.id)){ const F = flState();
+    if (t.id === 'fl-to' && CITY[t.value]) F.to = t.value;
+    if (t.id === 'fl-d' && pDate(t.value)) F.d = t.value;
+    if (t.id === 'fl-n') F.n = Math.min(5, Math.max(2, +t.value || 3));
+    render(); const d = document.querySelector('.fldemo'); if (d) d.open = true; } });
+
 setTimeout(ntcGate, 2500);
-const DEV_BUILD = '12-01 15:14';
+const DEV_BUILD = '12-08 11:36';
 document.addEventListener('DOMContentLoaded', () => { const t = document.createElement('div'); t.className = 'devtag'; t.textContent = '개발 버전 · ' + DEV_BUILD; document.body.appendChild(t); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.scr === 'home' || S.scr === 'detail') render(); }, 150); });
 render();
